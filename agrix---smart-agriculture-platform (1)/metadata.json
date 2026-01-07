@@ -1,0 +1,9 @@
+{
+  "name": "AGRIX - Smart Agriculture Platform",
+  "description": "AGRIX is a smart agriculture platform that connects to soil sensors to help users monitor their plants. It provides real-time insights on soil moisture, temperature, and humidity, and uses AI to recommend optimal irrigation schedules, nutrient adjustments, and early disease alerts.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

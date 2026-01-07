@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AGRIX - Smart Agriculture Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" integrity="sha512-qyYg3xJJF6x3lD/YuxoAE2FYa2pgveYjF7f9zS9H9b45eG3v9GfTcF2UaLyr2N2G/3+A3V4K0oEXh/1eWq3PA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              fadeInOut: {
+                '0%, 100%': { opacity: 0, transform: 'translateY(5px)' },
+                '10%, 90%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              modalFadeIn: {
+                'from': { opacity: 0, transform: 'translateY(20px) scale(0.95)' },
+                'to': { opacity: 1, transform: 'translateY(0) scale(1)' },
+              },
+              slideUp: {
+                'from': { transform: 'translateY(100%)' },
+                'to': { transform: 'translateY(0)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' },
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.8s ease-out forwards',
+              'fade-in-out': 'fadeInOut 3s ease-in-out forwards',
+              'modal-fade-in': 'modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'float': 'float 6s ease-in-out infinite',
+              'shimmer': 'shimmer 3s linear infinite',
+            },
+            colors: {
+              'agrix-green': {
+                'light': '#D1FAE5',
+                'DEFAULT': '#10B981', // Emerald 500
+                'dark': '#047857' // Emerald 700
+              },
+              'agrix-blue': '#3B82F6',
+              'agrix-surface': '#F8FAFC', // Slate 50
+              'agrix-gray': {
+                  '50': '#F9FAFB',
+                  '100': '#F3F4F6',
+                  '200': '#E5E7EB',
+                  '300': '#D1D5DB',
+                  '400': '#9CA3AF',
+                  '500': '#6B7280',
+                  '600': '#4B5563',
+                  '700': '#374151',
+                  '800': '#1F2937',
+                  '900': '#111827',
+              }
+            },
+            boxShadow: {
+              'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+              'glow': '0 0 20px rgba(16, 185, 129, 0.4)',
+              'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0",
+    "cropperjs": "https://esm.sh/cropperjs@1.6.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased selection:bg-agrix-green selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
